@@ -5,7 +5,7 @@
 
 Learn to work with earthquake catalogs and seismic records, then locate earthquakes and study their sources. The
 course is for a new intern. Each notebook shows an idea, asks you to write a small method, checks it, and then uses
-it on real Korean data. **Version 1.6.0 · 20 lessons · about 8 weeks, then the Suncheon and Sangju research
+it on real Korean data. **Version 1.6.1 · 20 lessons · about 8 weeks, then the Suncheon and Sangju research
 projects.**
 
 ## Start here

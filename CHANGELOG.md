@@ -4,6 +4,20 @@ All notable changes to the SGTL earthquake source tutorial. Versions follow `vMA
 To get a new version into your private copy, run `bin/update-from-upstream` (dry run), then
 `bin/update-from-upstream --apply` (see [docs/git_workflow.md](docs/git_workflow.md)).
 
+## v1.6.1 — 2026-12-17 · the tools install on older servers too
+
+- `bin/sgtl-install` downloads with the course environment's own `curl`, which has current certificates; an older
+  server's `curl` refused the USGS site for HYPOINVERSE.
+  (한국어) 설치 프로그램이 강의 환경의 `curl` 로 내려받습니다. 오래된 서버의 `curl` 은 HYPOINVERSE를 받는 USGS
+  사이트를 거부했습니다.
+- HypoDD: the lab patch now also fills its date string with spaces. On some systems hypoDD printed a stray byte after
+  the date, and the install check failed. If you installed the tools before, run `bin/sgtl-install tools --apply`
+  once: it rebuilds HypoDD (about a minute).
+  (한국어) HypoDD의 날짜 출력 뒤에 이상한 문자가 붙던 문제를 고쳤습니다. 이미 도구를 설치했다면
+  `bin/sgtl-install tools --apply` 를 한 번 실행하세요(HypoDD를 다시 빌드합니다).
+- No change to the modules, tasks, checks or pass criteria.
+  (한국어) 모듈, 과제, 점검, 통과 기준은 바뀌지 않았습니다.
+
 ## v1.6.0 — 2026-12-17 · every notebook shorter and easier to follow, with Korean where you act
 
 - Every notebook is shorter and easier to follow, now also M50 to M60. Each Part starts with its goal and ends at

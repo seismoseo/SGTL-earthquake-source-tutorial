@@ -204,7 +204,7 @@ tools_build_hypodd() {
   run mkdir -p "$TOOLS_DIR/src" "$TOOLS_BIN"
   run tar --no-same-owner -xzf "$FETCHED" -C "$TOOLS_DIR/src"
   run mv -- "$TOOLS_DIR/src/HypoDD-$TOOLS_HYPODD_COMMIT" "$src"
-  say "Lab patch: room for 15 million differential times (MAXDATA), and no macOS-only linker setting."
+  say "Lab patch: room for 15 million differential times (MAXDATA), no macOS-only linker setting, a clean date string."
   tools_apply_patch "$src" "$patchf"
   if [[ $APPLY -eq 1 ]]; then
     grep -q 'MAXDATA= 15000000' "$src/include/hypoDD.inc" || die "The lab patch did not change $src/include/hypoDD.inc."

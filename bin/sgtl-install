@@ -137,7 +137,12 @@ fetch_verified() {
     return 0
   fi
   run mkdir -p "$dir"
-  if have curl; then
+  # Prefer the course environment's curl: it brings current CA certificates. An old server's own curl may not trust
+  # a site (CentOS 7 refused escweb.wr.usgs.gov, 2026-12-17). The system curl stays the fallback (Miniforge comes first).
+  local env_curl="${SGTL_ENV:-$SGTL_HOME/envs/sgtl}/bin/curl"
+  if [[ -x "$env_curl" ]]; then
+    run "$env_curl" -fL --proto =https --tlsv1.2 --retry 3 --connect-timeout 30 -o "$dest.part" "$url"
+  elif have curl; then
     run curl -fL --proto =https --tlsv1.2 --retry 3 --connect-timeout 30 -o "$dest.part" "$url"
   elif have wget; then
     run wget --https-only -O "$dest.part" "$url"

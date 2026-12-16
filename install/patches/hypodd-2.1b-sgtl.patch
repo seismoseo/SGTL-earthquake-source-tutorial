@@ -7,6 +7,10 @@ tag V2.1b, commit fb40407fb768cbdc23a11e27bc841f5d4a98abb7). install/components/
 2. src/hypoDD/Makefile: remove an LDFLAGS line that points to the library folder of an old macOS
    compiler and breaks linking on Linux. (tools.sh also gives LDFLAGS on the make command line,
    which replaces the same line in src/ph2dt and src/ncsn2pha.)
+3. src/hypoDD/datetime_.c and src/ph2dt/datetime_.c: blank-fill the date string. The original copies
+   24 characters into a 25-character Fortran string and leaves the last byte unset, so on some systems
+   (CentOS 7, 2026-12-17) hypoDD printed a non-text byte after the date and tools that read its output
+   as text failed.
 
 Copyright (c) 2026 Minseong Seo (SGTL, Seoul National University). MIT License (this patch).
 
@@ -32,3 +36,35 @@ Copyright (c) 2026 Minseong Seo (SGTL, Seoul National University). MIT License (
  listflg = -L -c -O
  
  # Flags for GNU g77 compiler
+--- a/src/hypoDD/datetime_.c
++++ b/src/hypoDD/datetime_.c
+@@ -18,7 +18,12 @@
+ 	F77SLA	n;
+ {
+ 	time_t	now;
++	int	k = MIN(n-1, 24), i;
+ 
+ 	now = time(NULL);
+-	strncpy(s, ctime(&now), MIN(n-1, 24));
++	strncpy(s, ctime(&now), k);
++	/* SGTL patch: blank-fill the rest; a Fortran string has no terminator, and the unset last byte
++	   printed garbage after the date on some systems (0x88 on CentOS 7). */
++	for (i = k; i < (int) n; i++)
++		s[i] = ' ';
+ }
+--- a/src/ph2dt/datetime_.c
++++ b/src/ph2dt/datetime_.c
+@@ -18,7 +18,12 @@
+ 	F77SLA	n;
+ {
+ 	time_t	now;
++	int	k = MIN(n-1, 24), i;
+ 
+ 	now = time(NULL);
+-	strncpy(s, ctime(&now), MIN(n-1, 24));
++	strncpy(s, ctime(&now), k);
++	/* SGTL patch: blank-fill the rest; a Fortran string has no terminator, and the unset last byte
++	   printed garbage after the date on some systems (0x88 on CentOS 7). */
++	for (i = k; i < (int) n; i++)
++		s[i] = ' ';
+ }
