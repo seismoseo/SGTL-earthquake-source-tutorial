@@ -42,7 +42,7 @@ env_check_disk() {
   avail_kb="$(df -Pk "$dir" 2>/dev/null | awk 'NR == 2 { print $4 }')" || return 0
   [[ "$avail_kb" =~ ^[0-9]+$ ]] || return 0
   if ((avail_kb < ENV_MIN_FREE_GB * 1048576)); then
-    warn "Only about $((avail_kb / 1048576)) GB is free in $dir; the course environment needs about $ENV_MIN_FREE_GB GB."
+    low_disk "$dir" "$avail_kb" "$ENV_MIN_FREE_GB" "the course environment"
   else
     say "Free space in $dir: about $((avail_kb / 1048576)) GB (enough)."
   fi

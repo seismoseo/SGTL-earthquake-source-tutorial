@@ -4,6 +4,17 @@ All notable changes to the SGTL earthquake source tutorial. Versions follow `vMA
 To get a new version into your private copy, run `bin/update-from-upstream` (dry run), then
 `bin/update-from-upstream --apply` (see [docs/git_workflow.md](docs/git_workflow.md)).
 
+## v1.5.1 — 2026-12-17 · installing on servers with a small home disk or an older system
+
+- `bin/sgtl-install` refuses to start when the install folder has too little space, and says how to put `~/sgtl` on a
+  bigger disk: `mv ~/sgtl /DATA2/$USER/sgtl && ln -s /DATA2/$USER/sgtl ~/sgtl` (on some lab servers the big disk
+  is /DATA2). Before, it only warned and then failed half-way.
+  (한국어) 설치 폴더의 공간이 부족하면 설치 프로그램이 시작하지 않고, `~/sgtl` 을 큰 디스크로 옮기는 방법을 알려 줍니다.
+- The course environment now also installs on older Linux servers (for example CentOS 7): three packages
+  (statsmodels, geopandas, pyogrio) now come from conda instead of pip.
+  (한국어) CentOS 7 같은 오래된 리눅스 서버에서도 강의 환경이 설치됩니다.
+- No change to the modules, tasks, checks or pass criteria.
+
 ## v1.5.0 — 2026-11-27 · shorter week-1 notebooks
 
 - The week-1 notebooks are short now: M00, M01, M02 and M04. As in v1.4.0, each part starts with a few sentences

@@ -14,6 +14,12 @@ dependencies:
   - matplotlib-base
   - pyproj
   - cartopy
+  # SeismoStats needs statsmodels and geopandas (pyogrio). Their current pip wheels need glibc 2.28, so on an older
+  # server (an older lab server: CentOS 7, glibc 2.17) pip tried to compile statsmodels and failed (2026-12-17). conda-forge
+  # has builds for both systems, so conda installs them and pip finds them in place.
+  - statsmodels
+  - geopandas
+  - pyogrio
   - gmt=6.5
   - pygmt=0.13
   - obspy=1.4.2

@@ -29,7 +29,7 @@ pyfk_check_disk() {
   avail_kb="$(df -Pk "$dir" 2>/dev/null | awk 'NR == 2 { print $4 }')" || return 0
   [[ "$avail_kb" =~ ^[0-9]+$ ]] || return 0
   if ((avail_kb < PYFK_MIN_FREE_GB * 1048576)); then
-    warn "Only about $((avail_kb / 1048576)) GB is free in $dir; the PyFK environment needs about $PYFK_MIN_FREE_GB GB."
+    low_disk "$dir" "$avail_kb" "$PYFK_MIN_FREE_GB" "the PyFK environment"
   fi
 }
 
