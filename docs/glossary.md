@@ -28,6 +28,7 @@ mentor or open a friction report.
 | analytic signal | 해석 신호 | A record paired with a copy of itself in which every frequency is shifted by a quarter of a cycle; the size of the pair is the envelope. | `analytic_signal` | M03 |
 | annotations (SeisBench) | 주석 결과 (SeisBench annotation) † | SeisBench's name for the output of a model run on a record: an ObsPy Stream with one probability curve per phase (P, S and noise) for every station. | `seisbench_annotation` | M21 |
 | archive file (HYPOINVERSE) | 아카이브 파일 † | HYPOINVERSE's output with, for each earthquake, a header line and one line per station holding the residuals and the weights it used. | `archive_file` | M32 |
+| argument | 인수 | A value passed into a function when it is called. | `argument` | M01 |
 | arrival time | 도달 시각 | The time a seismic phase reaches a station. | `arrival_time` | M20, M30 |
 | association window | 연관 시간 창 † | How far apart the back-projected origin times of picks may lie and still belong to one event. | `association_window` | M22 |
 | autoregressive model | 자기회귀 모형 | A rule that predicts each sample of a record from the few samples just before it. | `autoregressive_model` | M10 |
@@ -51,6 +52,7 @@ mentor or open a friction report.
 | body wave | 실체파 | A seismic wave that travels through the inside of the Earth: P or S. | `body_wave` | M10, M30 |
 | body-wave magnitude (mb) | 실체파 규모 | A magnitude from the amplitude of the first P waves (period near one second) recorded far away; it stops growing for large earthquakes, near 6. | `body_wave_magnitude` | M04 |
 | boolean array | 불리언 배열 | An array of True and False values, one per element or row, that says where a condition holds. | `boolean_array` | M01 |
+| boolean filtering | 불리언 필터링 | Keeping the rows of a table where a True/False test is True, as in df[df["ml"] >= 3]. | `boolean_filtering` | M01 |
 | bootstrap | 부트스트랩 | Estimating uncertainty by repeating an analysis many times on resampled data. | `bootstrap` | M41 |
 | bootstrap replica | 부트스트랩 반복 표본 † | One rerun of an analysis on a data set drawn with replacement from the original data; the spread of many replicas measures the uncertainty. | `bootstrap_replica` | M41 |
 | branch | 브랜치 | A named line of commits that lets you work on a change without disturbing the main line. | `branch` | M00 |
@@ -60,6 +62,7 @@ mentor or open a friction report.
 | byte-order mark (BOM) | 바이트 순서 표식 † | An invisible marker that some programs write at the very start of a UTF-8 text file; a program that does not expect it reads it as part of the first value. | `byte_order_mark` | M01 |
 | catalog matching | 지진 목록 대조 † | Pairing the rows of two catalogs that describe the same earthquakes, using limits on the differences in origin time and epicenter. | `catalog_matching` | M04 |
 | causal filter | 인과 필터 | A filter that uses only the present and past samples: nothing appears before an arrival, but waves come out delayed and reshaped. | `causal_filter` | M10, M20 |
+| cell | 셀 | One block of a notebook: a code cell holds Python, a text (Markdown) cell holds words; Shift+Enter runs the cell you clicked. | `cell` | M00 |
 | central angle | 중심각 | The angle at the Earth's center between the lines to two points on its surface. | `central_angle` | M01 |
 | change point | 변화점 | The sample at which the statistics of a record, such as its variance, change. | `change_point` | M20 |
 | channel | 채널 | One recorded component of a station, named with three letters such as HHZ (band, instrument type, orientation). | `channel` | M03, M10 |
@@ -120,6 +123,7 @@ mentor or open a friction report.
 | deterministic computation | 결정론적 계산 | A computation that gives exactly the same output, byte for byte, every time it runs on the same input with the same software and settings. | `deterministic_computation` | M21 |
 | detrend | 추세 제거 | Removing the mean or a straight line from a record before filtering or transforming it. | `detrend` | M10, M20 |
 | deviatoric moment tensor | 편차 모멘트 텐서 | A moment tensor whose three eigenvalues add up to zero: a source without a change of volume (a double couple, a CLVD or a mix of the two). | `deviatoric_moment_tensor` | M53 |
+| dict (Python) | 딕셔너리 | A mapping from keys to values, like one row of a table: event["ml"] gives the magnitude. | `python_dict` | M01 |
 | differential time | 도달 시간 차 † | The difference between the arrival times of the same phase from two events at one station. | `differential_time` | M41 |
 | digitizer | 디지타이저, 아날로그-디지털 변환기 | The device that measures a sensor's voltage many times per second and writes it as whole numbers (counts). | `digitizer` | M03 |
 | dilatation (first motion) | 팽창 (초동) | A P first motion that pulls the ground towards the source; on a vertical sensor it is down (D). | `dilatation` | M50, M51 |
@@ -198,11 +202,13 @@ mentor or open a friction report.
 | Gutenberg-Richter law | 구텐베르크-리히터 법칙 | The rule that the number of earthquakes at or above magnitude M falls by about ten times per magnitude unit: log10 N = a - bM. | `gutenberg_richter_law` | M04, M05 |
 | half-space | 반무한 공간 | A layer with no bottom: in a layered model, the deepest layer, which continues downward forever. | `half_space` | M30 |
 | hanging wall | 상반 | The block of rock above a dipping fault plane. | `hanging_wall` | M50 |
+| haversine formula | 하버사인 공식 | A formula for the central angle between two points on a sphere from their latitudes and longitudes; it stays accurate for points close together. | `haversine_formula` | M01, M02 |
 | head wave | 선두파 | A wave that travels along a layer boundary, such as Pn along the Moho; in this tutorial only a travel-time idea, never used for location. | `head_wave` | M02, M20, M30 |
 | held-out evaluation | 독립 보류 자료 평가 † | Measuring a frozen method on data kept separate from template selection and parameter tuning; data already inspected are not a blind test. | `held_out_evaluation` | M22, M60 |
 | histogram | 히스토그램 | A bar chart of how many values fall into each bin (interval), for example how many earthquakes have magnitudes in each 0.1-wide bin. | `histogram` | M02, M05 |
 | home directory | 홈 디렉터리 | Your own top folder on the server, written ~ in the shell; your files and the course software live under it. | `home_directory` | M00 |
 | Hooke's law | 훅의 법칙 | The linear rule that turns strain into stress in an elastic material; an isotropic material needs two constants for it (the Lamé parameters). | `hookes_law` | M54 |
+| house style | 연구실 그림 규칙 | The lab's short list of rules for figures: sentence case, American English, Helvetica, all four frame lines, units in parentheses, short titles. | `house_style` | M02 |
 | hybrid norm | 혼합 노름 † | MTUQ's misfit that adds, over traces, the square root of each trace's sum of squared residuals: L2 inside a trace, L1 across traces. | `hybrid_norm` | M53 |
 | hypocenter | 진원 | The point inside the Earth where an earthquake rupture starts. | `hypocenter` | M01, M04, M31 |
 | hypocentral distance | 진원 거리 | The straight-line distance from the hypocenter (at depth) to a station. | `hypocentral_distance` | M03, M10, M20, M30 |
@@ -218,6 +224,7 @@ mentor or open a friction report.
 | instrument response | 계기 응답 | How the instrument turns ground motion into recorded counts, as a function of frequency. | `instrument_response` | M03, M10 |
 | integer overflow | 정수 오버플로 | What happens when a result is too large for its whole-number type: it wraps around to a wrong value without a warning (32-bit integers hold up to about 2.1 billion). | `integer_overflow` | M20 |
 | intercept time | 절편 시간 | Where the straight travel-time line of a head wave, extended back, meets zero distance; it depends on the layer thicknesses and the source depth. | `intercept_time` | M30 |
+| inverse (of a rule) | 역함수 | A rule that undoes another rule: it takes the output back to the input. | `inverse_function` | M02 |
 | inverse transform sampling | 역변환 표본추출 † | Making random draws from a distribution by putting uniform random numbers between 0 and 1 into the inverse of its cumulative distribution function. | `inverse_transform_sampling` | M05 |
 | ISC | 국제지진센터 | The International Seismological Centre, which combines reports from many agencies into one global bulletin. | `isc` | M04 |
 | isotropic component | 등방 성분 | The volume-change part of a moment tensor, as in an explosion or implosion. | `isotropic_component` | M53 |
@@ -237,6 +244,7 @@ mentor or open a friction report.
 | least squares | 최소제곱법 | Choosing the model that makes the sum of squared residuals smallest. | `least_squares` | M30, M31, M53 |
 | likelihood | 가능도, 우도 | How probable the observed data are under a model, seen as a function of the model's parameter values. | `likelihood` | M05 |
 | linearization | 선형화 | Replacing a curved relation by its straight tangent near the current values, so that a small change can be found by solving linear equations. | `linearization` | M41 |
+| list (Python) | 리스트 | An ordered collection of values; positions start at 0 and -1 is the last item. | `python_list` | M01 |
 | local coordinates | 국지 좌표계 † | Distances east and north of a chosen reference point in kilometres, with depth counted down from the surface; used instead of latitude and longitude over a small region. | `local_coordinates` | M31 |
 | local magnitude (ML) | 국지 규모 | A magnitude from the largest amplitudes on nearby seismometers, corrected for distance; the KMA catalog reports ML. | `local_magnitude` | M00, M01, M02, M03, M04, M05, M10 |
 | local maximum (peak) | 극댓값 | A sample of a curve that is higher than both of its neighbours. | `local_maximum` | M21 |
@@ -244,6 +252,7 @@ mentor or open a friction report.
 | location errors (ERH and ERZ) | 위치 오차 † | HYPOINVERSE's horizontal (ERH) and vertical (ERZ) location errors in km, taken from the error ellipsoid of the final solution. | `location_errors` | M32 |
 | location quality | 진원 결정 품질 등급 † | A letter from A (best) to D that sums up how well a location fits and how well the stations surround it; the numbers behind it say more. | `location_quality` | M32 |
 | location uncertainty | 위치 불확실성 | How far an earthquake's true position may lie from its catalog position, in km, including the rounding of the catalog. | `location_uncertainty` | M54 |
+| loop | 반복문 | Code that runs the same lines once for every item, such as for m in mags:. | `loop` | M01 |
 | lower-hemisphere projection | 하반구 투영 | Drawing the rays that leave the source downward, as seen from above, on a flat circle. | `lower_hemisphere_projection` | M50 |
 | LSQR | LSQR (반복 최소제곱 해법) † | An iterative method for large least-squares problems (Paige & Saunders 1982); HypoDD uses it, with damping, for large clusters. | `lsqr` | M41 |
 | lune | 룬 도표 † | A part of a sphere (Tape and Tape 2012) on which every moment-tensor source type has a place, from explosion to double couple. | `lune` | M53 |
@@ -267,6 +276,7 @@ mentor or open a friction report.
 | median absolute error | 중앙 절대 오차 | The median of the sizes of a set of errors, ignoring their signs; a few very large errors barely move it. | `median_absolute_error` | M20 |
 | memory (RAM) | 메모리 | The fast working storage that a running program uses; when the server runs out, programs are killed. | `memory` | M00 |
 | mentor sign-off | 지도교수 승인 서명 † | A dated line in an analysis plan in which the mentor, by name, states that the plan and its criteria were read before the freeze; a plan without it is not frozen. | `sign_off` | M60 |
+| method | 메서드 | A function that belongs to a value and is written after a dot, such as name.lower(). | `method` | M00, M01 |
 | microearthquake | 미소지진 | In KMA usage, an earthquake smaller than ML 2.0. | `microearthquake` | M04 |
 | miniSEED | 지진파형 파일 형식 | A standard binary file format for waveform data. | `miniseed` | M03 |
 | misfit function | 목적 함수, 불일치 함수 † | A single number that measures how badly a model fits the data; location searches for its minimum. | `misfit_function` | M31 |
@@ -281,6 +291,7 @@ mentor or open a friction report.
 | MTUQ | MTUQ | Moment Tensor Uncertainty Quantification: an open-source Python package (Thurin et al. 2025) that estimates moment tensors and their uncertainty by grid searches over waveform misfits. | `mtuq` | M53 |
 | naive datetime | 나이브 시각, 시간대 정보가 없는 시각 † | A date and time with no time zone attached, so Python cannot tell which instant on Earth it means. | `naive_datetime` | M01, M03 |
 | NaN (not a number) | 숫자가 아닌 값, 결측값 표시 † | A special floating-point value meaning 'not a number'; pandas uses it to mark a missing value. | `nan` | M01 |
+| natural logarithm | 자연로그 | The logarithm to base e (np.log); it undoes e to a power, so np.log(np.exp(y)) gives y. | `natural_logarithm` | M02 |
 | near field | 근거리장 | The terms of a source's wavefield that decay faster than 1/r (as 1/r^2 and 1/r^4); they matter within a few wavelengths of the source and leave a permanent displacement. | `near_field` | M52 |
 | nearest-neighbor distance | 최근접 이웃 거리 | A distance in space, time and magnitude to the most likely parent event (Zaliapin and Ben-Zion), used to separate clusters from background. | `nearest_neighbor_distance` | M05 |
 | negative log-likelihood | 음의 로그 가능도 | Minus the natural logarithm of the likelihood; minimizing it gives the same parameters as maximizing the likelihood. | `negative_log_likelihood` | M05 |
@@ -303,6 +314,7 @@ mentor or open a friction report.
 | null test | 귀무 검정 (널 테스트) † | Running a method on data in which the effect cannot be present (for example records reversed in time), to see how often it finds something anyway. | `null_test` | M22 |
 | numerical integration | 수치 적분 | Adding up sampled values times the time step (a running sum or the trapezoid rule) to turn, for example, a velocity record into displacement. | `numerical_integration` | M52 |
 | numerical optimization | 수치 최적화 | Finding the parameter values that minimize a function by trying values step by step on a computer, for example with scipy.optimize.minimize. | `numerical_optimization` | M05 |
+| NumPy array | NumPy 배열 | A block of numbers of one type that NumPy computes on all at once. | `numpy_array` | M01, M02 |
 | Nyquist frequency | 나이퀴스트 주파수 | Half the sampling rate: the highest frequency a sampled signal can represent. | `nyquist_frequency` | M10 |
 | observation weight | 관측 가중치 | A number that says how much one observation counts in a fit; its row of the equations is multiplied by it, so a weight of 0 removes the observation. | `observation_weight` | M41 |
 | Okada solution | 오카다 해 | Formulas for the displacement and strain caused by slip on a rectangular fault in an elastic half-space (Okada 1992). | `okada_solution` | M54 |
@@ -454,6 +466,7 @@ mentor or open a friction report.
 | stress tensor | 응력 텐서 | A symmetric 3-by-3 matrix that gives the force per area on any plane through a point. | `stress_tensor` | M54 |
 | strike | 주향 | The compass direction of a horizontal line on the fault plane, chosen so that the fault dips to the right. | `strike` | M50 |
 | strike-slip fault | 주향이동단층 | A fault on which the two sides slide horizontally past each other (rake near 0 or 180 degrees). | `strike_slip_fault` | M50 |
+| string (str) | 문자열 | Text in Python, written in quotes, such as "DEMO1". | `string` | M00, M01 |
 | sub-sample precision | 표본 간격보다 세밀한 정밀도 † | Measuring a time more finely than the sampling interval, for example to a millisecond from records sampled every 10 ms, by interpolating between samples. | `sub_sample_precision` | M41 |
 | subprocess | 하위 프로세스(서브프로세스) † | A new program started by a running program; it gets only the environment variables that it is handed. | `subprocess` | M10 |
 | summary file (HYPOINVERSE) | 요약 파일 † | HYPOINVERSE's output with one line per earthquake: origin time, hypocenter, number of readings, gap, RMS residual and errors. | `summary_file` | M32 |
@@ -488,11 +501,13 @@ mentor or open a friction report.
 | trigger | 트리거 | The moment a detector declares that a signal has started, for example when STA/LTA rises above a threshold. | `trigger` | M20, M22 |
 | trigger threshold | 트리거 문턱값 | The value a ratio must rise above to turn a trigger on (thr\_on), or fall back to to turn it off again (thr\_off). | `trigger_threshold` | M20, M22 |
 | two-factor authentication (2FA) | 2단계 인증 | Logging in with your password plus a one-time code from your phone, so a stolen password alone is not enough. | `two_factor_authentication` | M00 |
+| type (data type) | 자료형 | The kind of a value: str (text), int (whole number), float (decimal number) or bool (True or False). | `data_type` | M01 |
 | unit vector | 단위 벡터 | A vector of length 1, which gives a direction only. | `unit_vector` | M50 |
 | up-south-east coordinates (USE) | 위-남-동 좌표계 | The coordinate order of the Global CMT catalog and of ObsPy's beachballs: r points up, theta south and phi east. | `up_south_east` | M50, M52, M53 |
 | upgoing ray | 상향 파선 | A ray that leaves the source upward (takeoff angle above 90 degrees), such as the direct wave to a nearby station. | `upgoing_ray` | M50 |
 | upstream | 업스트림, 원본 저장소 | The original repository your copy came from; you pull tutorial updates from it. | `upstream` | M00 |
 | UTC | 협정 세계시 | Coordinated Universal Time, the reference clock used for all times in this tutorial. | `utc` | M00, M01, M02, M03, M04, M10, M21 |
+| variable | 변수 | A name for a value in a program, such as ml = 5.8. | `variable` | M01 |
 | variance reduction | 분산 감소량 | How much of the recorded signal the synthetics explain, in percent. | `variance_reduction` | M53 |
 | vectorization | 벡터화 | Doing a calculation on a whole array at once instead of looping over the items one by one. | `vectorization` | M01, M02 |
 | velocity model | 속도 구조 모델 | Seismic wave speeds as a function of depth; this tutorial uses layered one-dimensional models. | `velocity_model` | M10, M30, M31 |
@@ -513,9 +528,9 @@ mentor or open a friction report.
 
 ## Terms by module
 
-- **M00 Start here:** AI log, BLAS, branch, check, commit, commit hash, conda, CPU core, CSV file, dry run, earthquake catalog, environment, function, git, home directory, JupyterLab, kernel, KST, local magnitude (ML), Markdown, memory (RAM), nice, notebook, origin time, path, pipe, port, prediction, private copy, pull, pull request, push, remote, repository, server, shell, SSH (secure shell), SSH tunnel, terminal, thread, thread pool, two-factor authentication (2FA), upstream, UTC, working directory
-- **M01 Python for earthquake catalogs:** aware datetime, boolean array, broadcasting, byte-order mark (BOM), central angle, DataFrame, daylight saving time, docstring, earthquake catalog, epicenter, f-string, focal depth, function, great-circle distance, hypocenter, KOGL Type 1, KST, local magnitude (ML), mainshock, naive datetime, NaN (not a number), origin time, pandas index, pandas Series, prediction, radian, random seed, seismogram, time zone, traceback, UTC, vectorization
-- **M02 Figures and maps:** aftershock, DataFrame, decimal degrees, earthquake catalog, earthquake sequence, epicenter, figure and axes, function, great-circle distance, head wave, histogram, KOGL Type 1, KST, local magnitude (ML), magnitude, mainshock, map projection, map region, network code, origin time, scale bar, scatter plot, seismicity, sentence case, station, time-magnitude plot, UTC, vectorization
+- **M00 Start here:** AI log, BLAS, branch, cell, check, commit, commit hash, conda, CPU core, CSV file, dry run, earthquake catalog, environment, function, git, home directory, JupyterLab, kernel, KST, local magnitude (ML), Markdown, memory (RAM), method, nice, notebook, origin time, path, pipe, port, prediction, private copy, pull, pull request, push, remote, repository, server, shell, SSH (secure shell), SSH tunnel, string (str), terminal, thread, thread pool, two-factor authentication (2FA), upstream, UTC, working directory
+- **M01 Python for earthquake catalogs:** argument, aware datetime, boolean array, boolean filtering, broadcasting, byte-order mark (BOM), central angle, DataFrame, daylight saving time, dict (Python), docstring, earthquake catalog, epicenter, f-string, focal depth, function, great-circle distance, haversine formula, hypocenter, KOGL Type 1, KST, list (Python), local magnitude (ML), loop, mainshock, method, naive datetime, NaN (not a number), NumPy array, origin time, pandas index, pandas Series, prediction, radian, random seed, seismogram, string (str), time zone, traceback, type (data type), UTC, variable, vectorization
+- **M02 Figures and maps:** aftershock, DataFrame, decimal degrees, earthquake catalog, earthquake sequence, epicenter, figure and axes, function, great-circle distance, haversine formula, head wave, histogram, house style, inverse (of a rule), KOGL Type 1, KST, local magnitude (ML), magnitude, mainshock, map projection, map region, natural logarithm, network code, NumPy array, origin time, scale bar, scatter plot, seismicity, sentence case, station, time-magnitude plot, UTC, vectorization
 - **M03 Getting seismic data: STP, stations, time windows, responses:** accelerometer, analytic signal, aware datetime, band code, broadband seismometer, channel, checksum (SHA-256 fingerprint), completeness check, component, continuous waveform, counts, credentials, digitizer, dry run, envelope, epicentral distance, FDSN, file permissions, graphical user interface (GUI), great-circle distance, ground motion, hypocentral distance, instrument code, instrument response, KST, local magnitude (ML), location code, miniSEED, naive datetime, network code, overall sensitivity, P wave, polarity reversal, pre-filter, response removal, response stage, retired station, S wave, SAC file, sampling rate, SEED id, SeisComP, SeisComP XML (SCML), seismogram, short-period seismometer, signal-to-noise ratio (SNR), stage gain, station, station code, station epoch, StationXML, STP, time window, travel time, UTC, Wood-Anderson seismograph, X11 forwarding
 - **M04 Earthquake catalogs: read, clean, look:** aftershock, b-value, body-wave magnitude (mb), catalog matching, ComCat, cumulative count, earthquake catalog, earthquake sequence, epicenter, error ellipse, FDSN, floating-point number, focal depth, foreshock, frequency-magnitude distribution, great-circle distance, Gutenberg-Richter law, hypocenter, ISC, KOGL Type 1, KST, local magnitude (ML), magnitude, magnitude bin width (Δm), magnitude of completeness (Mc), magnitude type, mainshock, maximum curvature (MAXC), microearthquake, moment magnitude (Mw), network epoch, origin time, QuakeML, seismic moment (M0), seismicity, time zero, time-magnitude plot, UTC
 - **M05 Statistical seismology: b-value, completeness, aftershock decay:** a-value, aftershock, b-positive, b-value, b-value stability method, background seismicity, bias of an estimator, cumulative distribution function (CDF), declustering, earthquake catalog, earthquake sequence, earthquake swarm, ETAS model, exponential distribution, foreshock, frequency-magnitude distribution, Gutenberg-Richter law, histogram, inverse transform sampling, likelihood, local magnitude (ML), magnitude bin width (Δm), magnitude of completeness (Mc), mainshock, maximum curvature (MAXC), maximum likelihood estimation, Monte Carlo simulation, nearest-neighbor distance, negative log-likelihood, null hypothesis test, numerical optimization, Omori-Utsu law, parameter trade-off, Poisson process, prediction, random seed, seismicity, short-term aftershock incompleteness, standard error, widget

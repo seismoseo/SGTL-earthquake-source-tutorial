@@ -1,6 +1,6 @@
 # Using AI in this tutorial
 
-한국어: [ai_policy_ko.md](ai_policy_ko.md)
+**한국어:** [ai_policy_ko.md](ai_policy_ko.md)
 
 You may use AI tools (Claude, ChatGPT, Copilot, Codex and others) **as a tutor, not as an answer key**. The goal of
 the course is that you can do and explain earthquake source work yourself. This page says what is allowed, what is
@@ -8,6 +8,10 @@ not, how to log AI help, and why.
 
 ## Allowed
 
+- **Translating course text** (notebooks, task text, hints and these pages) into Korean, so that you can read it.
+  Ask for the translation only, not for answers. Machine translation can get technical terms wrong: the
+  [glossary](glossary.md) is the reference for terms. One line in your AI log is enough (the tool and what you
+  translated).
 - Asking what an error message means and where to look for the cause.
 - Asking for explanations of concepts, equations, figures and library functions (in Korean too).
 - Asking for a review of code **you** wrote: what looks wrong and why.
@@ -20,7 +24,8 @@ not, how to log AI help, and why.
 
 - Letting AI write, complete or fix a **task function** (any function with `# YOUR CODE HERE` or tested by a check),
   even partly.
-- Letting AI write your **predictions**, your **Explain** answers or your project **analysis plan**.
+- Letting AI write your **predictions**, your **Explain** answers or your project **analysis plan**. You may write
+  predictions and Explain answers yourself in Korean; there is no need to translate them into English.
 - **Looping on the checker**: pasting check output into an AI and trying its suggestions until the check passes.
 - Asking AI to **summarize a paper you have not read**.
 - Pasting into an AI chat: passwords, tokens, your JupyterLab link, STP or GitHub settings, data files, or anything

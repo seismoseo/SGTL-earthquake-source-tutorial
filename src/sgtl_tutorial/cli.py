@@ -299,8 +299,13 @@ def doctor() -> int:
         add(_line("PASS" if hooks == ".githooks" else "WARN", "Git hooks",
                   "on" if hooks == ".githooks" else "off (run: git config core.hooksPath .githooks)"))
     try:
-        free = shutil.disk_usage(Path.home()).free / 1024 ** 3
-        add(_line("PASS" if free >= 5 else "WARN", "Free disk space in home", f"{free:.0f} GB"))
+        # The disk that holds the course folder (~/sgtl or $SGTL_HOME), which may be a link to a bigger disk
+        # (setup step 5): measure where it really lives, not the home folder.
+        course = Path(os.environ.get("SGTL_HOME") or Path.home() / "sgtl")
+        where = course.resolve() if course.exists() else Path.home()
+        free = shutil.disk_usage(where).free / 1024 ** 3
+        add(_line("PASS" if free >= 5 else "WARN", "Free disk space for the course",
+                  f"{free:.0f} GB in {where}"))
     except OSError:
         pass
     try:

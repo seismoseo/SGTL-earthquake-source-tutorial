@@ -4,10 +4,31 @@ All notable changes to the SGTL earthquake source tutorial. Versions follow `vMA
 To get a new version into your private copy, run `bin/update-from-upstream` (dry run), then
 `bin/update-from-upstream --apply` (see [docs/git_workflow.md](docs/git_workflow.md)).
 
+## v1.6.0 — 2026-12-17 · every notebook shorter and easier to follow, with Korean where you act
+
+- Every notebook is shorter and easier to follow, now also M50 to M60. Each Part starts with its goal and ends at
+  a **Stop point**: save and commit there. A **What to see** line after a cell says what a correct result looks
+  like.
+  (한국어) 모든 노트북이 더 짧고 따라가기 쉬워졌습니다(M50-M60 포함). 부(Part)마다 목표로 시작해 '멈춤 지점'에서 끝나며, 그곳에서 저장하고 커밋합니다. 셀 뒤의 '여기서 볼 것'이 올바른 결과를 알려 줍니다.
+- Korean where you act: a Korean line under every Part, the full task instructions, the prediction, Explain and
+  Watch-out lines, and the check messages and hints. You may answer predictions and Explain questions in Korean.
+  (한국어) 직접 하는 곳에는 한국어가 있습니다: 부마다 한국어 요약, 과제 안내 전체, 예측·설명·주의 문장, 점검 메시지와 힌트. 예측과 설명은 한국어로 답해도 됩니다.
+- New Korean course pages: the curriculum and troubleshooting. The lesson guide splits week 1 into sittings.
+  (한국어) 교육 과정과 문제 해결 페이지의 한국어판이 생겼고, 수업 안내가 1주차를 공부 시간 단위로 나눕니다.
+- Setup step 5 checks the free space first and shows how to keep `~/sgtl` on a bigger disk; `bin/sgtl doctor` now
+  measures the disk that `~/sgtl` really lives on.
+  (한국어) 설치 5단계에서 먼저 남은 공간을 확인하고, `~/sgtl` 을 큰 디스크에 두는 방법을 보여 줍니다. `bin/sgtl doctor` 는
+  `~/sgtl` 이 실제로 있는 디스크의 공간을 잽니다.
+- No change to the tasks, the checks or the pass criteria. A task that passed still passes.
+  (한국어) 과제, 점검, 통과 기준은 바뀌지 않았습니다. 통과한 과제는 계속 통과합니다.
+- A module that you copied earlier with `bin/sgtl new` stays as it is. To get the new version of a module that you
+  have not started yet, rename your old copy and run `bin/sgtl new` again (see v1.4.0 below).
+  (한국어) 이미 `bin/sgtl new`로 복사한 모듈은 그대로 남습니다. 아직 시작하지 않은 모듈의 새 판은 옛 사본의 이름을 바꾼 뒤 `bin/sgtl new`를 다시 실행하면 받습니다(아래 v1.4.0 참고).
+
 ## v1.5.1 — 2026-12-17 · installing on servers with a small home disk or an older system
 
 - `bin/sgtl-install` refuses to start when the install folder has too little space, and says how to put `~/sgtl` on a
-  bigger disk: `mv ~/sgtl /DATA2/$USER/sgtl && ln -s /DATA2/$USER/sgtl ~/sgtl` (on some lab servers the big disk
+  bigger disk: `cd ~ && mkdir -p /DATA2/$USER && mv ~/sgtl /DATA2/$USER/ && ln -s /DATA2/$USER/sgtl ~/sgtl` (on some lab servers the big disk
   is /DATA2). Before, it only warned and then failed half-way.
   (한국어) 설치 폴더의 공간이 부족하면 설치 프로그램이 시작하지 않고, `~/sgtl` 을 큰 디스크로 옮기는 방법을 알려 줍니다.
 - The course environment now also installs on older Linux servers (for example CentOS 7): three packages

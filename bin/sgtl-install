@@ -65,7 +65,7 @@ low_disk() {
   msg="Only about $avail_gb GB is free in $dir, but $what needs about $need GB (the whole course with data about 25 GB).
   Put ~/sgtl on a bigger disk and link it back, then run this command again. Ask your mentor which disk to use
   (on some lab servers it is /DATA2):
-      mv ~/sgtl /DATA2/$USER/sgtl && ln -s /DATA2/$USER/sgtl ~/sgtl
+      cd ~ && mkdir -p /DATA2/$USER && mv ~/sgtl /DATA2/$USER/ && ln -s /DATA2/$USER/sgtl ~/sgtl && cd ~/sgtl/tutorial
   (한국어) $dir 에 남은 공간이 약 $avail_gb GB 뿐인데 $need GB 정도가 필요합니다. ~/sgtl 을 큰 디스크로 옮기고
   링크한 뒤(위 명령) 이 명령을 다시 실행하세요. 어느 디스크를 쓸지는 멘토에게 물어보세요."
   if [[ $APPLY -eq 1 ]]; then die "$msg"; else warn "$msg"; fi

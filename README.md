@@ -1,25 +1,45 @@
 # SGTL earthquake source tutorial
 
+**한국어:** [설치 안내](docs/setup_ko.md) · [진행 방식](docs/how_this_tutorial_works_ko.md) ·
+[문제 해결](docs/troubleshooting_ko.md) · [교육 과정](docs/curriculum_ko.md) · [AI 사용 규칙](docs/ai_policy_ko.md)
+
 Learn to work with earthquake catalogs and seismic records, then locate earthquakes and study their sources. The
-course is for a new intern. Each notebook shows an idea, gives you a small method to write and checks your work
-before you use real Korean data. **Version 1.5.0 · 20 lessons · about 8 weeks, then the Suncheon and Sangju research
+course is for a new intern. Each notebook shows an idea, asks you to write a small method, checks it, and then uses
+it on real Korean data. **Version 1.6.0 · 20 lessons · about 8 weeks, then the Suncheon and Sangju research
 projects.**
 
 ## Start here
 
-1. **First visit:** follow the [setup guide](docs/setup.md) ([한국어 설치 안내](docs/setup_ko.md)), from your laptop
-   to JupyterLab on the lab server.
-2. **Ready to learn:** open [Start here](docs/index.md) and [M00, your first lesson](docs/notebooks/M00_start_here/M00_start_here.ipynb).
-3. **Returning:** run `bin/sgtl new MXX` in your server terminal and open the copy in `work/` in JupyterLab. The
-   notebook links below are for reading: GitHub does not run their cells.
+- **First day:** follow the [setup guide](docs/setup.md) ([한국어 설치 안내](docs/setup_ko.md)). It ends with your
+  first notebook, M00, running in JupyterLab.
+- **Every day after that:** follow [Every day: start working](docs/setup.md#every-day-start-working)
+  ([한국어](docs/setup_ko.md#every-day-start-working)).
 
-**한국어:** [설치 안내](docs/setup_ko.md) → [진행 방식](docs/how_this_tutorial_works_ko.md). 과제마다
-**예측 → 코드 작성 → 점검 → 설명** 순서로 진행합니다. 막히면 첫 번째 힌트와 [도움말](docs/troubleshooting.md)을 보세요.
+Run the lessons in JupyterLab on the lab server. The notebook links below are for reading only: GitHub does not run
+their cells.
+
+## Four things to know before you start
+
+1. **Time.** The stated hours are for a fluent English reader. Taking 1.5 times as long is normal.
+2. **Stuck?** After 30 minutes on one problem, run hint 1 (`st.hint("MXX-Tn", 1)`). Still stuck: ask your mentor.
+3. **Korean is fine.** You may write your predictions and Explain answers in Korean.
+4. **Translation is allowed.** You may translate course text with an AI tool. The [glossary](docs/glossary.md) is
+   the reference for terms ([AI policy](docs/ai_policy.md)).
+
+**한국어로 먼저 알아 둘 네 가지**
+
+1. **시간.** 적힌 시간은 영어를 잘 읽는 사람 기준입니다. 1.5배가 걸려도 정상입니다.
+2. **막히면.** 한 문제에서 30분이 지나면 힌트 1(`st.hint("MXX-Tn", 1)`)을 실행하세요. 그래도 막히면 멘토에게
+   물어보세요.
+3. **한국어로 써도 됩니다.** 예측과 설명(Explain) 답은 한국어로 써도 됩니다.
+4. **번역은 허용됩니다.** 과정의 글을 AI 도구로 번역해도 됩니다. 용어는 [용어집](docs/glossary.md)을 기준으로 합니다
+   ([AI 사용 규칙](docs/ai_policy_ko.md)).
 
 ## Lessons
 
 Follow this order; module numbers are labels. The [lesson guide](docs/notebooks/README.md) says what to prepare for
-each lesson, and the [curriculum](docs/curriculum.md) what each one teaches.
+each lesson and splits week 1 into sittings. The [curriculum](docs/curriculum.md) says what each lesson teaches and
+how long it takes.
 
 | Week | Lessons |
 |---|---|
@@ -34,9 +54,10 @@ each lesson, and the [curriculum](docs/curriculum.md) what each one teaches.
 
 ## Help
 
-[Troubleshooting](docs/troubleshooting.md) · [glossary](docs/glossary.md) · [reading list](docs/reading_list.md) ·
-[how the course works](docs/how_this_tutorial_works.md) · [Git workflow](docs/git_workflow.md) ·
-[AI as a tutor](docs/ai_policy.md) · [sharing the server](docs/server_manners.md) · [data policy](docs/data_policy.md)
+[Troubleshooting](docs/troubleshooting.md) ([한국어](docs/troubleshooting_ko.md)) · [glossary](docs/glossary.md) ·
+[reading list](docs/reading_list.md) · [how the course works](docs/how_this_tutorial_works.md) ·
+[Git workflow](docs/git_workflow.md) · [AI as a tutor](docs/ai_policy.md) ·
+[sharing the server](docs/server_manners.md) · [data policy](docs/data_policy.md)
 
 ## Files
 

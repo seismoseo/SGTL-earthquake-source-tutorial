@@ -19,8 +19,8 @@ theme:
 nav:
   - Start here: index.md
   - Set up:
-      - Setup in English: setup.md
       - 한국어 설치 안내: setup_ko.md
+      - Setup in English: setup.md
   - Lessons:
       - Lesson guide: notebooks/README.md
       - Week 1:
@@ -60,12 +60,14 @@ nav:
       - 한국어 진행 안내: how_this_tutorial_works_ko.md
       - Save and submit work: git_workflow.md
       - Full curriculum: curriculum.md
+      - 한국어 교육 과정: curriculum_ko.md
       - AI as a tutor: ai_policy.md
       - 한국어 AI 사용 규칙: ai_policy_ko.md
       - Sharing the server: server_manners.md
       - Data policy: data_policy.md
   - Help and reference:
       - Troubleshooting: troubleshooting.md
+      - 한국어 문제 해결: troubleshooting_ko.md
       - Glossary: glossary.md
       - Reading list: reading_list.md
       - AI-use log template: templates/ai_log_template.md

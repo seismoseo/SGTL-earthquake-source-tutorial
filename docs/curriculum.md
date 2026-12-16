@@ -1,15 +1,22 @@
 # Curriculum
 
-Plan for about 35-40 hours a week, including about 2 hours of reading ([reading list](reading_list.md)). All times
-are estimates: your mentor adjusts the plan after week 1, and again after the gates of weeks 3 and 5. If the pace is
-slow, optional explorers and stretch tasks go first; M22 and both projects stay required.
+**한국어:** [curriculum_ko.md](curriculum_ko.md)
+
+Plan for about 35-40 hours a week, including about 2 hours of reading ([reading list](reading_list.md)). Your mentor
+adjusts the plan after week 1, and again after the gates of weeks 3 and 5. If the pace is slow, optional explorers
+and stretch tasks go first; M22 and both projects stay required.
+
+## Lessons and hours
+
+The hours are the same as in each notebook's header. They are for a fluent English reader: taking 1.5 times as long
+is normal.
 
 | Week | Module | What you learn | Hours (+ optional) |
 |---|---|---|---|
-| 1 | M00 Start here | the server, terminal, JupyterLab, git and your private copy | 8 |
-| 1 | M01 Python for earthquake catalogs | tested Python functions, pandas tables, UTC and KST | 10 (+1) |
-| 1 | M02 Figures and maps | clear figures in the house style and PyGMT maps | 6 (+1.5) |
-| 1 | M04 Earthquake catalogs | magnitude counts, sequences, catalog matching, completeness | 8 (+1.5) |
+| 1 | M00 Start here | the server, terminal, JupyterLab, git and your private copy | 7.8 |
+| 1 | M01 Python for earthquake catalogs | tested Python functions, pandas tables, UTC and KST | 9.8 (+1) |
+| 1 | M02 Figures and maps | clear figures in the house style and PyGMT maps | 5.8 (+1.5) |
+| 1 | M04 Earthquake catalogs | magnitude counts, sequences, catalog matching, completeness | 7.8 (+1.5) |
 | 2 | M05 Statistical seismology | b-value, completeness and aftershock decay | 9 (+2) |
 | 2 | M03 Getting seismic data | station codes, UTC windows, STP downloads, instrument responses | 5.7 (+1) |
 | 2 | M10 Seismograms | SAC times, filters, spectra, response removal, record sections | 9.7 (+1.7) |
@@ -28,10 +35,20 @@ slow, optional explorers and stretch tasks go first; M22 and both projects stay 
 | 8 | M60 Full run and project plan | the full chain on a new sequence and your Suncheon plan | 10 |
 | 9-16 | [Research projects](project.md) | Suncheon and Sangju, both with validated template matching | see the project schedule |
 
-The [SeisComP GUI workshop](seiscomp_gui.md) goes with M03, M10 and M20. The [lesson guide](notebooks/README.md)
-says what to prepare for each module.
+The [SeisComP GUI workshop](seiscomp_gui.md) (60-90 minutes) goes with M03, M10 and M20. The
+[lesson guide](notebooks/README.md) says what to prepare for each module and splits week 1 into sittings.
+
+## How the weeks add up
+
+The core hours per week are uneven: about 31 h in week 1 (plus 2-3 h of setup), 24 h in week 2, 56 h in weeks 3-4,
+10 h in week 5, 29 h in week 6, 21 h in week 7 and 10 h in week 8. At 1.5 times these hours, weeks 1-5 need about
+37 hours a week (setup included) and weeks 6-8 about 30. So the plan fits if lessons slide forward a little: M04
+usually moves into week 2, and the light weeks 5 and 8 are where you catch up. Tell your mentor when you fall behind;
+that is normal.
 
 ## Gates
+
+A **gate** is a review of your work at the end of a week.
 
 - Weeks 1-7: gates G0 to G6; G2 and G4 also check your plan.
 - Week 8: the Suncheon plan is frozen.
@@ -43,7 +60,7 @@ You pass a gate when all **core** checks of that week pass, your AI log is hones
 rubric gives at least **6 of 8** points, with no item at 0. Each item scores 0-2:
 
 - correctness: checks and figures;
-- reasoning: your own predictions and explanations;
+- reasoning: your own predictions and explanations (in English or Korean);
 - craft: readable code, a tidy notebook, regular commits;
 - honesty: a complete AI log, citations, saying what did not work.
 

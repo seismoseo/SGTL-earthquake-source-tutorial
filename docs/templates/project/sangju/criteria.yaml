@@ -1,7 +1,11 @@
-# Fill every null with your own criterion before evaluating research results.
-# A numerical threshold needs a value, a unit and its decision meaning.
-# Obtain mentor sign-off, set frozen, then record this file's SHA-256 in ANALYSIS_PLAN.md and LABBOOK.md.
-# Changes after the freeze require a dated plan amendment naming results already seen.
+# Fill every null with your own criterion before you look at research results.
+# 연구 결과를 보기 전에 모든 null을 내 기준으로 채우십시오.
+# A number that decides needs a value, a unit and what it decides.
+# 판정 숫자에는 값, 단위, 무엇을 판정하는지가 있어야 합니다.
+# Get the mentor's sign-off, set frozen, then write this file's SHA-256 into ANALYSIS_PLAN.md and LABBOOK.md.
+# 지도교수의 승인 서명을 받고 frozen을 채운 뒤, 이 파일의 SHA-256을 ANALYSIS_PLAN.md와 LABBOOK.md에 쓰십시오.
+# A change after the freeze needs a dated plan amendment that names the results you had already seen.
+# 고정한 뒤 바꾸려면 이미 본 결과를 적은, 날짜가 있는 계획 수정 기록이 필요합니다.
 project: sangju_independent
 author: null
 frozen: null

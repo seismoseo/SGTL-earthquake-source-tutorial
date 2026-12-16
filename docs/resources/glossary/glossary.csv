@@ -498,3 +498,18 @@ gui,graphical user interface (GUI),그래픽 사용자 인터페이스,A program
 seiscomp,SeisComP,SeisComP,A seismological software package; the tutorial uses its offline scrttv waveform viewer and scolv event picker.,M03 M10 M20 M31,0
 scml,SeisComP XML (SCML),SeisComP XML 형식,The XML file format used by SeisComP for inventories and event measurements; origin depth is in kilometres unlike QuakeML metres.,M03 M20 M31,0
 x11_forwarding,X11 forwarding,X11 전달,An SSH feature that lets a desktop application running on the server display a window on your laptop.,M03 M10 M20,0
+variable,variable,변수,"A name for a value in a program, such as ml = 5.8.",M01,0
+data_type,type (data type),자료형,"The kind of a value: str (text), int (whole number), float (decimal number) or bool (True or False).",M01,0
+python_list,list (Python),리스트,An ordered collection of values; positions start at 0 and -1 is the last item.,M01,0
+python_dict,dict (Python),딕셔너리,"A mapping from keys to values, like one row of a table: event[""ml""] gives the magnitude.",M01,0
+loop,loop,반복문,"Code that runs the same lines once for every item, such as for m in mags:.",M01,0
+argument,argument,인수,A value passed into a function when it is called.,M01,0
+numpy_array,NumPy array,NumPy 배열,A block of numbers of one type that NumPy computes on all at once.,M01 M02,0
+boolean_filtering,boolean filtering,불리언 필터링,"Keeping the rows of a table where a True/False test is True, as in df[df[""ml""] >= 3].",M01,0
+haversine_formula,haversine formula,하버사인 공식,A formula for the central angle between two points on a sphere from their latitudes and longitudes; it stays accurate for points close together.,M01 M02,0
+natural_logarithm,natural logarithm,자연로그,"The logarithm to base e (np.log); it undoes e to a power, so np.log(np.exp(y)) gives y.",M02,0
+inverse_function,inverse (of a rule),역함수,A rule that undoes another rule: it takes the output back to the input.,M02,0
+house_style,house style,연구실 그림 규칙,"The lab's short list of rules for figures: sentence case, American English, Helvetica, all four frame lines, units in parentheses, short titles.",M02,0
+cell,cell,셀,"One block of a notebook: a code cell holds Python, a text (Markdown) cell holds words; Shift+Enter runs the cell you clicked.",M00,0
+string,string (str),문자열,"Text in Python, written in quotes, such as ""DEMO1"".",M00 M01,0
+method,method,메서드,"A function that belongs to a value and is written after a dot, such as name.lower().",M00 M01,0

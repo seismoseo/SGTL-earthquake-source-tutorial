@@ -20,7 +20,7 @@ everyone else's jobs. These rules keep it usable for all. (Glossary: **CPU core*
    GB. The tutorial's run commands (from M32 on) enforce this; do not work around them.
 5. **No `sudo`, no system-wide installs.** Everything you install lives under `~/sgtl/`. Ask your mentor if you need
    a package.
-6. **Mind your disk quota.** The course needs a few GB under `~/sgtl/`. Keep data in `~/sgtl/data/`, never in the
+6. **Mind your disk quota.** The course needs about 25 GB under `~/sgtl/` (see setup step 5 if your home disk is small). Keep data in `~/sgtl/data/`, never in the
    repository, and delete what you no longer need.
 7. **Clean up.** Shut down notebook kernels you are not using (JupyterLab: the Running tab, the square-stop icon), and
    stop your JupyterLab when you leave for a few days.
