@@ -4,6 +4,19 @@ All notable changes to the SGTL earthquake source tutorial. Versions follow `vMA
 To get a new version into your private copy, run `bin/update-from-upstream` (dry run), then
 `bin/update-from-upstream --apply` (see [docs/git_workflow.md](docs/git_workflow.md)).
 
+## v1.8.0 — 2026-12-17 · sample pictures in M01, M02 and M04, and a map first in M04
+
+- **Sample pictures:** below some demo cells of M01, M02 and M04 you now see the figure that this cell's own code
+  drew when the course was built. A script ran the notebook (with the task functions still empty) and saved the
+  cell's output; each picture records which code made it, and the build refuses a picture whose code has changed.
+  Run the cell and compare; fonts and colors may differ. Only cells that use given data have one, never a task.
+  (한국어) M01, M02, M04의 일부 시연 셀 아래에 '예시 그림'이 생겼습니다. 과정을 만들 때 그 셀의 코드가 실제로
+  그린 그림을 스크립트가 저장한 것입니다. 셀을 실행해 비교하세요(글꼴과 색은 다를 수 있습니다).
+- M04 now starts with a map of the whole KMA catalog, one circle per earthquake.
+  (한국어) M04는 이제 기상청 지진 목록 전체의 지도로 시작합니다.
+- No change to any task, check or pass criterion.
+  (한국어) 과제, 점검, 통과 기준은 바뀌지 않았습니다.
+
 ## v1.7.0 — 2026-12-17 · no daily PATH line, an optional M00 task 3, a reason for every convention
 
 - New: `bin/sgtl-install shell --apply`. Run it once (setup, step 7): every new terminal then finds `gh`, the

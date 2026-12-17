@@ -26,6 +26,9 @@ Inside a Part, look for these lines:
 - A short line above each demo cell says what to do with it: just run it and look, or read it closely because a
   task reuses its code.
 - **What to see** (**여기서 볼 것**) below a demo cell: what to look at, and what a correct figure or number looks like.
+- **Sample picture** (**예시 그림**) below some demo cells: the figure that this cell's own code drew when the course
+  was built, saved by a script. Run the cell and compare; fonts and colors may differ. Only cells that use given data
+  have one, never a task.
 - **Watch out** (**주의**): a trap that costs people time.
 - **Stop point** (**멈춤 지점**): the end of a sitting. Save (Ctrl+S) and commit.
 
