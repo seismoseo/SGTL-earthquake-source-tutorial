@@ -13,9 +13,9 @@ is normal.
 
 | Week | Module | What you learn | Hours (+ optional) |
 |---|---|---|---|
-| 1 | M00 Start here | the server, terminal, JupyterLab, git and your private copy | 7.8 |
+| 1 | M00 Start here | the server, terminal, JupyterLab, git and your private copy | 7.3 (+0.5) |
 | 1 | M01 Python for earthquake catalogs | tested Python functions, pandas tables, UTC and KST | 9.8 (+1) |
-| 1 | M02 Figures and maps | clear figures in the house style and PyGMT maps | 5.8 (+1.5) |
+| 1 | M02 Figures and maps | clear, readable figures and PyGMT maps | 5.8 (+1.5) |
 | 1 | M04 Earthquake catalogs | magnitude counts, sequences, catalog matching, completeness | 7.8 (+1.5) |
 | 2 | M05 Statistical seismology | b-value, completeness and aftershock decay | 9 (+2) |
 | 2 | M03 Getting seismic data | station codes, UTC windows, STP downloads, instrument responses | 5.7 (+1) |

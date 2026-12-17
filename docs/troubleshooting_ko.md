@@ -37,8 +37,8 @@
 설치했을 때는 그 경고가 정상입니다. 목록에 없는 WARN과 모든 FAIL은 멘토에게 보여 주세요.
 
 **`gh: command not found`가 나오나요?** JupyterLab 안의 터미널(File → New → Terminal)을 쓰세요. 이 터미널은 과정
-프로그램을 찾습니다. `ssh`로 연 터미널에서는 먼저 [설치 안내](setup_ko.md) 7단계의 `export PATH=...` 줄을
-실행하세요.
+프로그램을 찾습니다. `ssh`로 여는 터미널을 위해서는 `cd ~/sgtl/tutorial && bin/sgtl-install shell --apply`를 한 번
+실행한 뒤 `source ~/.bashrc`를 실행하세요([설치 안내](setup_ko.md) 7단계).
 
 ## JupyterLab과 터널
 
@@ -68,7 +68,7 @@ numpy/PyTorch/PyGMT 점검이 실패하면 수학 라이브러리가 맞지 않�
 **PyGMT가 GMT 라이브러리나 버전 오류를 내나요?** SGTL 커널을 쓰고 있지 않습니다. 커널을 바꾸세요.
 `bin/sgtl doctor`가 GMT 버전을 알려 줍니다.
 
-**Helvetica가 없다는 경고가 나오나요?** 괜찮습니다. 연구실 양식이 비슷한 글꼴을 씁니다.
+**Helvetica가 없다는 경고가 나오나요?** 괜찮습니다. 그림은 비슷한 글꼴로 그려집니다.
 
 **뒤 모듈에서 `NameError`가 나오나요?** 먼저 parameters 셀과 setup 셀을 실행하세요. 메시지에 이전 함수 이름이
 나오면, 점검을 통과한 내 함수를 그 상수, 도우미와 함께 표시된 셀에 붙여 넣고 실행합니다.
@@ -110,7 +110,7 @@ numpy/PyTorch/PyGMT 점검이 실패하면 수학 라이브러리가 맞지 않�
 ## Git
 
 **pre-commit 훅이 커밋을 거부하나요?** 메시지를 읽으세요. 커밋에서 파일을 빼려면:
-`git restore --staged <file>`.
+`git reset -q HEAD -- <file>`.
 
 **`git push`가 거부되나요(non-fast-forward)?** GitHub에 내 사본에 없는 커밋이 있습니다(예: 병합된 풀 리퀘스트).
 `git pull --no-rebase --no-edit`를 실행한 뒤 다시 푸시하세요. 충돌(conflict)이 보고되면 멈추고 멘토에게 물어보세요.

@@ -1,4 +1,4 @@
-"""Notebook session: shared-server manners, house style, per-user seeds, and the progress log.
+"""Notebook session: shared-server manners, figure style, per-user seeds, and the progress log.
 
 ``st.init("M01")`` runs once at the top of every notebook. It
 
@@ -6,7 +6,7 @@
    matplotlib is imported),
 2. caps threads (environment variables + threadpoolctl; torch only if it is already loaded),
 3. sets a soft memory cap (Linux only; an existing limit is never raised above its hard limit),
-4. applies the house plotting style, and
+4. applies the course's figure style, and
 5. prints a short report (no secrets, no host names).
 """
 from __future__ import annotations
@@ -382,7 +382,7 @@ def _git_short(repo: Optional[Path]) -> Optional[str]:
 
 
 def init(module_id: str, *, cores: int = 1, mem_gb: Optional[float] = 16, quiet: bool = False) -> Session:
-    """Set up this notebook: thread and memory caps, house style, seeds; print a short report.
+    """Set up this notebook: thread and memory caps, figure style, seeds; print a short report.
 
     Parameters
     ----------
@@ -418,7 +418,7 @@ def init(module_id: str, *, cores: int = 1, mem_gb: Optional[float] = 16, quiet:
 
         style_note = plot.use_house_style(quiet=True)
     except Exception as exc:  # matplotlib missing or broken: keep going
-        style_note = f"house style not applied ({type(exc).__name__})"
+        style_note = f"figure style not applied ({type(exc).__name__})"
 
     repo = _paths.find_repo()
     sess = Session(module=module_id, cores=cores, mem_gb=mem_gb, repo=repo,

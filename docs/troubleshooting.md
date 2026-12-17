@@ -37,7 +37,8 @@ not make.
 Those are normal on a new install. Show any other WARN, and every FAIL, to your mentor.
 
 **`gh: command not found`?** Use the terminal inside JupyterLab (File → New → Terminal): it finds the course
-programs. In a terminal you opened with `ssh`, run the `export PATH=...` line of [setup](setup.md), step 7, first.
+programs. For terminals you open with `ssh`, run once `cd ~/sgtl/tutorial && bin/sgtl-install shell --apply`, then
+`source ~/.bashrc` ([setup](setup.md), step 7).
 
 ## JupyterLab and the tunnel
 
@@ -67,7 +68,7 @@ are not using.
 **PyGMT error about the GMT library or version?** You are not using the SGTL kernel. Switch the kernel;
 `bin/sgtl doctor` reports the GMT version.
 
-**A warning that Helvetica is missing?** Harmless: the house style uses a similar font.
+**A warning that Helvetica is missing?** Harmless: the figures then use a similar font.
 
 **`NameError` in a later module?** Run the parameters and setup cells first. If the message names an earlier
 function, paste your checked definition, with its constants and helpers, into the marked cell and run it.
@@ -106,7 +107,7 @@ does not replace this run: fix the task, save the notebook and submit again.
 ## Git
 
 **The pre-commit hook refuses the commit?** Read its message. To take a file out of the commit:
-`git restore --staged <file>`.
+`git reset -q HEAD -- <file>`.
 
 **`git push` is rejected (non-fast-forward)?** GitHub has commits that your copy lacks, for example a merged pull
 request. Run `git pull --no-rebase --no-edit`, then push again. If it reports a conflict, stop and ask your mentor.

@@ -46,7 +46,7 @@ The Jupyter tunnel carries only notebook pages; a desktop window needs **X11 for
 
    ```bash
    cd ~/sgtl/tutorial
-   export PATH="${SGTL_HOME:-$HOME/sgtl}/envs/sgtl/bin:$PATH"
+   export PATH="${SGTL_HOME:-$HOME/sgtl}/envs/sgtl/bin:$PATH"   # not needed after bin/sgtl-install shell
    echo "$DISPLAY"
    bin/sgtl gui doctor
    ```

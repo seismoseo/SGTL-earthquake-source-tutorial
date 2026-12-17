@@ -137,10 +137,12 @@ M21 모듈에서 합니다. FAIL이나 이 목록에 없는 WARN이 나오면 �
 
 ## 7. 서버를 GitHub 계정과 연결하기
 
-GitHub 명령줄 프로그램 `gh`는 과정 소프트웨어에 들어 있습니다. 첫 줄은 서버 터미널이 `gh`를 찾게 해 줍니다.
+GitHub 명령줄 프로그램 `gh`는 과정 소프트웨어에 들어 있습니다. 첫 줄은 한 번만 실행하면, 이후 여는 모든 서버
+터미널이 `gh`(와 과정의 최신 `git`)를 찾게 해 줍니다. 둘째 줄은 지금 이 터미널에 바로 적용합니다.
 
 ```bash
-export PATH="${SGTL_HOME:-$HOME/sgtl}/envs/sgtl/bin:$PATH"
+cd ~/sgtl/tutorial && bin/sgtl-install shell --apply
+source ~/.bashrc
 gh auth login
 ```
 

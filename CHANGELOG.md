@@ -4,6 +4,25 @@ All notable changes to the SGTL earthquake source tutorial. Versions follow `vMA
 To get a new version into your private copy, run `bin/update-from-upstream` (dry run), then
 `bin/update-from-upstream --apply` (see [docs/git_workflow.md](docs/git_workflow.md)).
 
+## v1.7.0 — 2026-12-17 · no daily PATH line, an optional M00 task 3, a reason for every convention
+
+- New: `bin/sgtl-install shell --apply`. Run it once (setup, step 7): every new terminal then finds `gh`, the
+  course's recent `git` and `jupyter`, without the long `export PATH=...` line each day. `bin/make-private-copy`
+  and `bin/update-from-upstream` now always use the course's `git` (some servers have a git from 2013).
+  (한국어) 새 명령 `bin/sgtl-install shell --apply`를 한 번 실행하면(설치 안내 7단계), 이후 여는 모든 터미널이
+  `gh`, 과정의 최신 `git`, `jupyter`를 찾습니다. 매일 긴 `export PATH=...` 줄을 칠 필요가 없습니다.
+- M00 task 3 (now "Reading this kernel's limits") is optional. Nothing later needs it; the M00 gate counts core
+  tasks only. Part 4 still explains thread and memory limits.
+  (한국어) M00 과제 3은 선택 과제가 되었습니다. 뒤에서 쓰지 않으며, M00 관문은 핵심 과제만 셉니다.
+- Every convention now gives its reason: the **figure style** keeps figures consistent and easy to read, the map
+  marker formula is the **size formula**, and the head-wave warnings say why Pn and Sn are not used: their times
+  depend on the velocity model's poorly known Moho depth. The M02 map check's category is now `figure-style`; what
+  it checks is unchanged.
+  (한국어) 모든 관례에 이유를 적었습니다: 그림 양식(읽기 쉽고 한결같은 그림을 위한 습관), 크기 공식, 그리고
+  선두파(Pn, Sn)를 쓰지 않는 이유(주시가 잘 모르는 모델의 모호면 깊이에 따라 달라짐).
+- No change to any task's code, check logic or pass criteria.
+  (한국어) 과제 코드, 점검 방법, 통과 기준은 바뀌지 않았습니다.
+
 ## v1.6.1 — 2026-12-17 · the tools install on older servers too
 
 - `bin/sgtl-install` downloads with the course environment's own `curl`, which has current certificates; an older

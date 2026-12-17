@@ -14,6 +14,14 @@
 
 set -euo pipefail
 
+# Use the course environment's programs when it is installed: a recent git and gh. Some servers have a git from 2013
+# (version 1.8) that lacks commands used here.
+_course_bin="${SGTL_ENV:-${SGTL_HOME:-$HOME/sgtl}/envs/sgtl}/bin"
+if [[ -x "$_course_bin/git" ]]; then
+  export PATH="$_course_bin:$PATH"
+fi
+unset _course_bin
+
 readonly DEFAULT_UPSTREAM_SLUG="seismoseo/SGTL-earthquake-source-tutorial"
 readonly MANIFEST=".sgtl/MANIFEST.sha256"
 
@@ -155,11 +163,11 @@ main() {
     die "A merge is still in progress. Finish it (git commit) or cancel it (git merge --abort) first."
   fi
   branch="$(git symbolic-ref --short -q HEAD || true)"
-  [[ "$branch" == main ]] || die "You are on '${branch:-a detached commit}', not on main. Switch with: git switch main"
+  [[ "$branch" == main ]] || die "You are on '${branch:-a detached commit}', not on main. Switch with: git checkout main"
   dirty="$(git status --porcelain --untracked-files=no)"
   if [[ -n "$dirty" ]]; then
     printf '%s\n' "$dirty" | head -n 20 >&2
-    die "You have changes that are not committed (listed above). Commit your work in work/ first (git add work/ && git commit -m \"...\"), or undo changes to tutorial files (git restore <file>)."
+    die "You have changes that are not committed (listed above). Commit your work in work/ first (git add work/ && git commit -m \"...\"), or undo changes to tutorial files (git checkout -- <file>)."
   fi
 
   # 2. Which remote has the tutorial?

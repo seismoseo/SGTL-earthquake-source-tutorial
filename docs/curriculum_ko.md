@@ -12,9 +12,9 @@
 
 | 주 | 모듈 | 배우는 것 | 시간(+ 선택) |
 |---|---|---|---|
-| 1 | M00 Start here | 서버, 터미널, JupyterLab, git, 내 비공개 사본 저장소 | 7.8 |
+| 1 | M00 Start here | 서버, 터미널, JupyterLab, git, 내 비공개 사본 저장소 | 7.3 (+0.5) |
 | 1 | M01 Python for earthquake catalogs | 점검되는 Python 함수, pandas 표, 협정 세계시(UTC)와 한국 표준시(KST) | 9.8 (+1) |
-| 1 | M02 Figures and maps | 연구실 양식의 깔끔한 그림과 PyGMT 지도 | 5.8 (+1.5) |
+| 1 | M02 Figures and maps | 읽기 쉬운 그림과 PyGMT 지도 | 5.8 (+1.5) |
 | 1 | M04 Earthquake catalogs | 규모별 개수, 지진 시퀀스, 지진 목록 대조, 완전성 | 7.8 (+1.5) |
 | 2 | M05 Statistical seismology | b값, 완전성 규모, 여진 감쇠 | 9 (+2) |
 | 2 | M03 Getting seismic data | 관측소 코드, UTC 시간 구간, STP 내려받기, 계기 응답 | 5.7 (+1) |

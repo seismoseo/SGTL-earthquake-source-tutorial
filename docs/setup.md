@@ -140,10 +140,12 @@ modules M00, M03 and M21 do that. Show a FAIL, or any other WARN, to your mentor
 
 ## 7. Connect the server to your GitHub account
 
-`gh`, the GitHub command-line program, comes with the course software. This line lets the server terminal find it:
+`gh`, the GitHub command-line program, comes with the course software. The first line, run once, lets every new
+server terminal find it (and the course's recent `git`); the second applies it to this terminal now:
 
 ```bash
-export PATH="${SGTL_HOME:-$HOME/sgtl}/envs/sgtl/bin:$PATH"
+cd ~/sgtl/tutorial && bin/sgtl-install shell --apply
+source ~/.bashrc
 gh auth login
 ```
 

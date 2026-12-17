@@ -65,7 +65,7 @@ M04의 부(Part) 하나가 공부 시간 하나이고, M04의 4부만 둘입니�
 | 1 | 1 | M00 · Part 1 · Where your code runs | | 60 min | 서버, 셀, 커널 |
 | 1 | 2 | M00 · Part 2 · The terminal | M00-T1 | 90 min | 터미널 명령과 경로 |
 | 2 | 3 | M00 · Part 3 · Questions to a real catalog | M00-T2 | 90 min | 셸 명령으로 지진 목록 파일 읽기 |
-| 2 | 4 | M00 · Part 4 · Sharing the server | M00-T3 | 60 min | 공유 서버의 스레드와 메모리 제한 |
+| 2 | 4 | M00 · Part 4 · Sharing the server | (M00-T3 is optional) | 30 min (+30 optional) | 공유 서버의 스레드와 메모리 제한(과제 3은 선택) |
 | 2 | 5 | M00 · Part 5 · Git and your private copy | M00-T4 | 90 min | git과 비공개 사본 저장소 |
 | 3 | 6 | M00 · Part 6 · AI and the AI log; then submit M00 | M00-T5 | 75 min | AI 사용 기록과 첫 커밋, M00 제출 |
 | 3 | 7 | M01 · Part 1 · Python basics | | 65 min | Python 기초 |

@@ -37,7 +37,7 @@ def _available_family() -> str:
 
 
 def use_house_style(quiet: bool = False) -> str:
-    """Apply the lab's matplotlib style. Returns a one-line note about the font in use."""
+    """Apply the course's figure style to matplotlib. Returns a one-line note about the font in use."""
     global _WARNED
     import matplotlib as mpl
 
@@ -104,7 +104,7 @@ def mag_size_cm(m: Any) -> Any:
 
 @contextlib.contextmanager
 def gmt_style(**extra: Any) -> Iterator[None]:
-    """PyGMT settings for lab maps: decimal-degree labels, plain frame, Helvetica.
+    """PyGMT settings for course maps: decimal-degree labels, plain frame, Helvetica.
 
     Usage::
 

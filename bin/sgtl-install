@@ -20,6 +20,8 @@ Components (default: env):
   env        the course environment "sgtl" (Python 3.12, ObsPy, PyGMT, JupyterLab, ...), the
              tutorial's helper package, and the Jupyter kernel "SGTL (Python 3.12)". Installs
              Miniforge (the conda package manager) first if no conda or mamba is found.
+  shell      one block in ~/.bashrc, so every new terminal finds the course programs (gh,
+             a recent git, jupyter): no long export line each day. Run it once, after env.
   tools      HYPOINVERSE, HypoDD, PocketQuake, EQNet + PhaseNet+ weights, SKHASH
   seisbench  SeisBench PhaseNet weights (stead, original; pinned versions) for module M21
   seiscomp   SeisComP offline waveform GUI and event picker (Rocky/RHEL 8 x86_64)
@@ -48,6 +50,7 @@ Examples:
   bin/sgtl-install                    # dry run: see what would happen
   bin/sgtl-install --apply            # install the course environment
   bin/sgtl-install env --apply --rebuild
+  bin/sgtl-install shell --apply      # once: new terminals find gh and git
 EOF
 }
 
@@ -174,7 +177,7 @@ placeholder_component() {
 }
 
 # ---------------------------------------------------------------------------------------------
-KNOWN_COMPONENTS=(env tools seisbench seiscomp pyfk mt coulomb metadata data)
+KNOWN_COMPONENTS=(env shell tools seisbench seiscomp pyfk mt coulomb metadata data)
 
 component_file() { printf '%s/%s.sh' "$COMPONENT_DIR" "$1"; }
 

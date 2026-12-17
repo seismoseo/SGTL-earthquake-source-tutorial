@@ -3,7 +3,7 @@
 Typical notebook use::
 
     import sgtl_tutorial as st
-    S = st.init("M01")                       # thread/memory caps, house style, short report
+    S = st.init("M01")                       # thread/memory caps, figure style, short report
     st.predict("M01-T1", \"\"\"I expect ...\"\"\")    # write what you expect first
     st.check("M01-T1", func=my_function)     # PASS/FAIL box, logged to work/.sgtl/progress.jsonl
     st.hint("M01-T1", 1)                     # hints 2 and 3 unlock after failed checks
@@ -18,7 +18,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "1.6.1"
+__version__ = "1.7.0"
 
 from .checks import CheckContext, CheckResult, Outcome, check, hint, predict, progress, reroll  # noqa: E402
 from .session import Session, init, server_rules  # noqa: E402

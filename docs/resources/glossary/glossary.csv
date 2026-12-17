@@ -509,7 +509,7 @@ boolean_filtering,boolean filtering,불리언 필터링,"Keeping the rows of a t
 haversine_formula,haversine formula,하버사인 공식,A formula for the central angle between two points on a sphere from their latitudes and longitudes; it stays accurate for points close together.,M01 M02,0
 natural_logarithm,natural logarithm,자연로그,"The logarithm to base e (np.log); it undoes e to a power, so np.log(np.exp(y)) gives y.",M02,0
 inverse_function,inverse (of a rule),역함수,A rule that undoes another rule: it takes the output back to the input.,M02,0
-house_style,house style,연구실 그림 규칙,"The lab's short list of rules for figures: sentence case, American English, Helvetica, all four frame lines, units in parentheses, short titles.",M02,0
+house_style,figure style,그림 양식,"A short list of habits that keep figures consistent and easy to read: sentence case, American English, Helvetica, all four frame lines, units in parentheses, short titles.",M02,0
 cell,cell,셀,"One block of a notebook: a code cell holds Python, a text (Markdown) cell holds words; Shift+Enter runs the cell you clicked.",M00,0
 string,string (str),문자열,"Text in Python, written in quotes, such as ""DEMO1"".",M00 M01,0
 method,method,메서드,"A function that belongs to a value and is written after a dot, such as name.lower().",M00 M01,0

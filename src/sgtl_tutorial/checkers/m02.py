@@ -199,7 +199,7 @@ def _t1_wrong(truth: Any, got: Any) -> str:
 
 
 def check_T1(target: Any, ctx: Any) -> Outcome:
-    """Magnitude from marker diameter (cm), the inverse of the house rule; truth by construction.
+    """Magnitude from marker diameter (cm), the inverse of the size formula; truth by construction.
 
     Fresh magnitudes are turned into diameters with the package's forward helper
     ``sgtl_tutorial.plot.mag_size_cm``; the student's function must give those magnitudes back.
@@ -653,7 +653,7 @@ def _t4_inputs(rng: np.random.Generator, ctx: Any) -> List[Dict[str, Any]]:
 
 
 def check_T4(target: Any, ctx: Any) -> Outcome:
-    """Properties of the PyGMT map: type, region, magnitude-sized circles, stations, scale bar, house style."""
+    """Properties of the PyGMT map: type, region, magnitude-sized circles, stations, scale bar, figure style."""
     from ..session import gmt_guard
 
     gmt_guard()
@@ -666,7 +666,7 @@ def check_T4(target: Any, ctx: Any) -> Outcome:
     style_ok = _uses_house_style(target)
     notes: List[str] = []
     if style_ok is None:
-        notes.append("Note: the source of your function was not available, so the house-style rule was not checked.")
+        notes.append("Note: the source of your function was not available, so the figure-style check was skipped.")
     for case in cases:
         df, sta, region, km, real = case["df"], case["stations"], case["region"], case["scale_km"], case["real"]
         inputs = {"case": case["label"], "region": region, "scale_km": km}
@@ -721,7 +721,7 @@ def check_T4(target: Any, ctx: Any) -> Outcome:
         if not any(v is not None and abs(v - km) <= 1e-6 * km for v in lengths):
             return fail("scale-bar", f"scale bar lengths {lengths} km")
         if style_ok is False:
-            return fail("house-style", "no gmt_style() and not both 'ddd.xx' and 'plain' in your function")
+            return fail("figure-style", "no gmt_style() and not both 'ddd.xx' and 'plain' in your function")
     notes.append("Passing checks the properties above; how the map looks is judged by your mentor (rubric).")
     return outcome_from_cases(np.ones(n_cases, dtype=bool), note=" ".join(notes))
 

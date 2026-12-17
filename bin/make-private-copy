@@ -12,6 +12,14 @@
 
 set -euo pipefail
 
+# Use the course environment's programs when it is installed: a recent git and gh. Some servers have a git from 2013
+# (version 1.8) that lacks commands used here.
+_course_bin="${SGTL_ENV:-${SGTL_HOME:-$HOME/sgtl}/envs/sgtl}/bin"
+if [[ -x "$_course_bin/git" ]]; then
+  export PATH="$_course_bin:$PATH"
+fi
+unset _course_bin
+
 readonly DEFAULT_UPSTREAM_SLUG="seismoseo/SGTL-earthquake-source-tutorial"
 readonly MENTOR_LOGIN="seismoseo"
 
@@ -180,11 +188,11 @@ main() {
 
   # Checks (they only look; they run in the dry run too).
   branch="$(git symbolic-ref --short -q HEAD || true)"
-  [[ "$branch" == main ]] || die "You are on '${branch:-a detached commit}', not on main. Switch with: git switch main"
+  [[ "$branch" == main ]] || die "You are on '${branch:-a detached commit}', not on main. Switch with: git checkout main"
   dirty="$(git status --porcelain --untracked-files=no)"
   if [[ -n "$dirty" ]]; then
     printf '%s\n' "$dirty" | head -n 20 >&2
-    die "Some tutorial files were changed (listed above). Undo the changes (git restore <file>), or copy them into work/ first."
+    die "Some tutorial files were changed (listed above). Undo the changes (git checkout -- <file>), or copy them into work/ first."
   fi
   find_gh
   "$GH" auth status --hostname github.com >/dev/null 2>&1 ||

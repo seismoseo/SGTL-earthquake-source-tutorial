@@ -248,5 +248,6 @@ component_env_run() {
 
   say ""
   say "Next:  bin/sgtl doctor          (check the installation)"
+  say "       bin/sgtl-install shell --apply   (once: every new terminal finds gh and git)"
   say "       bin/sgtl-lab start --apply   (start JupyterLab; choose the kernel \"$ENV_DISPLAY_NAME\")"
 }
