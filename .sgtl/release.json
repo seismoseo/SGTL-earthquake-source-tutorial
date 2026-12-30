@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-30",
  "flavor": "student",
  "modules": [
   "M00",
@@ -23,7 +23,7 @@
   "M54",
   "M60"
  ],
- "source_commit": "226bb768efb6aa73273047e7a98eadcda56eb9a6",
+ "source_commit": "00a3b9190a5ea6adad2f86fdd804cbbc7cc33588",
  "source_dirty": false,
- "version": "1.8.0"
+ "version": "1.8.1"
 }

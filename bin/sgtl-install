@@ -110,13 +110,16 @@ sha256_of() {
   fi
 }
 
-# Entries of install/checksums.txt: "<file name> <sha256 or TO-VERIFY> <url>".
+# Entries of install/checksums.txt: "<file name> <sha256 or TO-VERIFY> <url> [<url of a copy> ...]". Extra URLs are
+# copies of the same file, tried in order when a download fails; the one SHA-256 decides for every copy.
 checksum_names() {
   awk '!/^[[:space:]]*#/ && NF >= 3 { print $1 }' "$CHECKSUMS"
 }
 
+# checksum_entry NAME: prints "<sha256> <url> [<url> ...]".
 checksum_entry() {
-  awk -v n="$1" '!/^[[:space:]]*#/ && NF >= 3 && $1 == n { print $2, $3; found = 1; exit }
+  awk -v n="$1" '!/^[[:space:]]*#/ && NF >= 3 && $1 == n {
+                   line = $2; for (i = 3; i <= NF; i++) line = line " " $i; print line; found = 1; exit }
                  END { if (!found) exit 1 }' "$CHECKSUMS"
 }
 
@@ -124,9 +127,11 @@ checksum_entry() {
 # check its SHA-256. Sets FETCHED to the local path. With --apply it refuses unverified entries.
 FETCHED=""
 fetch_verified() {
-  local name="$1" dir="$2" entry sha url dest got
+  local name="$1" dir="$2" entry sha dest got fields=() urls=() url i
   entry="$(checksum_entry "$name")" || die "install/checksums.txt has no entry for $name."
-  read -r sha url <<<"$entry"
+  read -r -a fields <<<"$entry"
+  sha="${fields[0]}"
+  urls=("${fields[@]:1}")
   if [[ ! "$sha" =~ ^[0-9a-f]{64}$ ]]; then
     if [[ $APPLY -eq 1 ]]; then
       die "The checksum of $name in install/checksums.txt is '$sha', not a verified SHA-256 value. Refusing to download and run an unverified file. Please tell the mentor (friction issue)."
@@ -140,31 +145,74 @@ fetch_verified() {
     return 0
   fi
   run mkdir -p "$dir"
+  for i in "${!urls[@]}"; do
+    url="${urls[$i]}"
+    if [[ $i -gt 0 ]]; then
+      say "Trying the next source of $name (a copy of the same file; the same SHA-256 decides): $url"
+    fi
+    if ! fetch_one "$url" "$dest.part" "$sha"; then
+      rm -f -- "$dest.part"
+      warn "Downloading $name from $url failed (see the messages above)."
+      continue
+    fi
+    if [[ $APPLY -eq 1 ]]; then
+      got="$(sha256_of "$dest.part")"
+      if [[ "$got" != "$sha" ]]; then
+        rm -f -- "$dest.part"
+        warn "The download of $name from $url does not match its checksum (expected $sha, got $got). The file was deleted."
+        continue
+      fi
+      say "Checksum OK: $name"
+    else
+      action "check that the SHA-256 of $dest.part is $sha"
+      if [[ ${#urls[@]} -gt 1 ]]; then
+        say "(If that download fails, the installer tries the other sources of the same file: ${urls[*]:1})"
+      fi
+    fi
+    run mv -f -- "$dest.part" "$dest"
+    # shellcheck disable=SC2034  # FETCHED is read by install/components/*.sh
+    FETCHED="$dest"
+    return 0
+  done
+  if [[ ${#urls[@]} -gt 1 ]]; then
+    die "None of the ${#urls[@]} sources of $name worked (see the messages above). Try again later; if it fails again, tell the mentor."
+  fi
+  die "Downloading $name from ${urls[0]} failed (see the messages above). Try again later; if it fails again, tell the mentor."
+}
+
+# fetch_one URL PART SHA: one download attempt into PART; returns non-zero if it failed. A website whose certificate
+# cannot be checked does not make the file untrustworthy: the SHA-256 fixes every byte, and the caller keeps the file
+# only if it matches. So when the certificate check is what failed, try once more without it. (USGS let the
+# certificate of the HYPOINVERSE site expire on 2026-12-24; an old server may lack current root certificates.)
+# curl: 60 = certificate expired or not trusted, 77 = no certificate store; wget: 5 = SSL check failed.
+fetch_one() {
+  local url="$1" part="$2" sha="$3" get=() nocheck=() rc=0
   # Prefer the course environment's curl: it brings current CA certificates. An old server's own curl may not trust
   # a site (CentOS 7 refused escweb.wr.usgs.gov, 2026-12-17). The system curl stays the fallback (Miniforge comes first).
   local env_curl="${SGTL_ENV:-$SGTL_HOME/envs/sgtl}/bin/curl"
   if [[ -x "$env_curl" ]]; then
-    run "$env_curl" -fL --proto =https --tlsv1.2 --retry 3 --connect-timeout 30 -o "$dest.part" "$url"
+    get=("$env_curl" -fL --proto =https --tlsv1.2 --retry 3 --connect-timeout 30 -o "$part")
+    nocheck=(--insecure)
   elif have curl; then
-    run curl -fL --proto =https --tlsv1.2 --retry 3 --connect-timeout 30 -o "$dest.part" "$url"
+    get=(curl -fL --proto =https --tlsv1.2 --retry 3 --connect-timeout 30 -o "$part")
+    nocheck=(--insecure)
   elif have wget; then
-    run wget --https-only -O "$dest.part" "$url"
+    get=(wget --https-only -O "$part")
+    nocheck=(--no-check-certificate)
   else
     die "Neither curl nor wget was found, so nothing can be downloaded. Ask the server administrator."
   fi
-  if [[ $APPLY -eq 1 ]]; then
-    got="$(sha256_of "$dest.part")"
-    if [[ "$got" != "$sha" ]]; then
-      rm -f -- "$dest.part"
-      die "The download of $name does not match its checksum (expected $sha, got $got). The file was deleted. Try again later; if it happens again, tell the mentor."
-    fi
-    say "Checksum OK: $name"
-  else
-    action "check that the SHA-256 of $dest.part is $sha"
+  run "${get[@]}" "$url" || rc=$?
+  if [[ $rc -ne 0 ]] && [[ "$sha" =~ ^[0-9a-f]{64}$ ]] &&
+    { { [[ "${get[0]##*/}" == wget ]] && [[ $rc -eq 5 ]]; } ||
+      { [[ "${get[0]##*/}" != wget ]] && [[ $rc -eq 60 || $rc -eq 77 ]]; }; }; then
+    say "The website's security certificate could not be checked (for example, it has expired). That is the website's"
+    say "problem, not yours. The file has a fixed fingerprint (SHA-256) in install/checksums.txt, so it is downloaded once"
+    say "more without the certificate check and kept only if every byte matches that fingerprint."
+    rc=0
+    run "${get[@]}" "${nocheck[@]}" "$url" || rc=$?
   fi
-  run mv -f -- "$dest.part" "$dest"
-  # shellcheck disable=SC2034  # FETCHED is read by install/components/*.sh
-  FETCHED="$dest"
+  return "$rc"
 }
 
 # placeholder_component NAME RELEASE: message for a component that a later release provides.

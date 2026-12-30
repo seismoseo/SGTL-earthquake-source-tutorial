@@ -89,7 +89,10 @@ To use the kernel from another Jupyter program (for example VS Code), also regis
 `install/checksums.txt` lists every file the installer downloads with its SHA-256 checksum, a
 fingerprint of the file: if one byte differs, the fingerprint differs. The installer refuses a
 download whose checksum does not match, and with `--apply` it refuses any entry whose checksum is
-`TO-VERIFY`. To pin a new Miniforge release (mentor), copy the `sha256:` digest of the asset
+`TO-VERIFY`. Some entries list a second address: a copy of the same file, tried only when the first
+download fails; the same checksum decides. When a website's security certificate cannot be checked (for
+example, it has expired), the installer downloads the file once more without that check and keeps it only if
+the checksum matches. To pin a new Miniforge release (mentor), copy the `sha256:` digest of the asset
 `Miniforge3-<version>-Linux-x86_64.sh` from the GitHub release (its web page or
 `https://api.github.com/repos/conda-forge/miniforge/releases/tags/<version>`) into the file.
 
@@ -235,8 +238,9 @@ Both use the course environment `~/sgtl/envs/sgtl/`; set `SGTL_ENV` to use one e
 ### `tools`: HYPOINVERSE, HypoDD, PocketQuake, EQNet and SKHASH
 
 - **HYPOINVERSE-2000** version 1.40 (Klein, 2002; reference `klein2002`) locates earthquakes from P and S arrival
-  times. Its Fortran source code comes from the USGS (`hyp1.40.tar`). Its makefile calls g77, a compiler that no
-  longer exists, so `install/patches/hyp1.40-gfortran.mk` replaces it, and the program is *compiled* (turned from
+  times. Its Fortran source code comes from the USGS (`hyp1.40.tar`). If the USGS server does not answer, the
+  installer takes the same file from release v1.8.1 of this tutorial (USGS software is in the public domain; same
+  checksum). Its makefile calls g77, a compiler that no longer exists, so `install/patches/hyp1.40-gfortran.mk` replaces it, and the program is *compiled* (turned from
   source code into a program) with the course environment's gfortran.
 - **HypoDD** 2.1b (Waldhauser and Ellsworth, 2000; Waldhauser, 2001; references `waldhauser2000`, `waldhauser2001`)
   relocates earthquakes relative to each other from differences of their arrival times. The source is Felix

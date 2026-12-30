@@ -4,6 +4,22 @@ All notable changes to the SGTL earthquake source tutorial. Versions follow `vMA
 To get a new version into your private copy, run `bin/update-from-upstream` (dry run), then
 `bin/update-from-upstream --apply` (see [docs/git_workflow.md](docs/git_workflow.md)).
 
+## v1.8.1 — 2026-12-30 · the installer no longer stops when the USGS server is down
+
+- `bin/sgtl-install tools --apply` stopped at its first download: the USGS server that hosts HYPOINVERSE let its
+  security certificate expire on 2026-12-24 and then stopped answering. The installer now takes the same file from
+  this tutorial's release v1.8.1 when the USGS server does not answer. Its fingerprint (SHA-256) must match, so it is
+  exactly the USGS file. HYPOINVERSE is USGS software, in the public domain.
+  (한국어) 미국 지질조사국(USGS) 서버의 보안 인증서가 2026-12-24에 만료되고 서버가 응답하지 않아
+  `bin/sgtl-install tools --apply`가 첫 다운로드에서 멈췄습니다. 이제 설치 프로그램은 USGS 서버가 응답하지 않으면
+  같은 파일을 이 튜토리얼의 v1.8.1 릴리스에서 받습니다. 파일 지문(SHA-256)이 일치해야 하므로 USGS 파일과 똑같습니다.
+- When a website's security certificate cannot be checked (for example, it has expired), the installer downloads
+  the file once more without that check and keeps it only if its fingerprint matches.
+  (한국어) 웹사이트의 보안 인증서를 확인할 수 없을 때(예: 만료), 인증서 확인 없이 한 번 더 받고 지문이 일치할
+  때만 사용합니다.
+- If `tools` is already installed, there is nothing to rerun. No change to any lesson, task, check or pass criterion.
+  (한국어) `tools`가 이미 설치되어 있다면 다시 실행할 것이 없습니다. 수업, 과제, 점검, 통과 기준은 바뀌지 않았습니다.
+
 ## v1.8.0 — 2026-12-17 · sample pictures in M01, M02 and M04, and a map first in M04
 
 - **Sample pictures:** below some demo cells of M01, M02 and M04 you now see the figure that this cell's own code

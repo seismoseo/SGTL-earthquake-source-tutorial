@@ -148,7 +148,23 @@ tools_git_pinned() {
   run rm -rf -- "$part"
   run "${TOOLS_ENVCMD[@]}" git init -q "$part"
   run "${TOOLS_ENVCMD[@]}" git -C "$part" remote add origin "$url"
-  run "${TOOLS_ENVCMD[@]}" "${TOOLS_NICE[@]}" git -C "$part" fetch -q --depth 1 origin "$commit" ||
+  local errf rc=0
+  errf="$(mktemp "${TMPDIR:-/tmp}/sgtl-git.XXXXXX")"
+  run "${TOOLS_ENVCMD[@]}" "${TOOLS_NICE[@]}" git -C "$part" fetch -q --depth 1 origin "$commit" 2>"$errf" || rc=$?
+  cat -- "$errf" >&2
+  # As in fetch_verified: the commit ID fixes every file, so a website certificate that cannot be checked (expired, or
+  # an old server without current root certificates) is no reason to stop. Try once more without the check; the commit
+  # is verified below either way.
+  if [[ $rc -ne 0 ]] && grep -qi "certificate" -- "$errf"; then
+    say "The website's security certificate could not be checked (for example, it has expired). That is the website's"
+    say "problem, not yours. $label is pinned to one commit, which fixes every file, so it is downloaded once more"
+    say "without the certificate check and kept only if it is exactly that commit."
+    rc=0
+    run "${TOOLS_ENVCMD[@]}" "${TOOLS_NICE[@]}" git -c http.sslVerify=false -C "$part" fetch -q --depth 1 origin "$commit" ||
+      rc=$?
+  fi
+  rm -f -- "$errf"
+  [[ $rc -eq 0 ]] ||
     die "Downloading $label from $url failed (see the messages above). Try again later; if it fails again, tell the mentor."
   run "${TOOLS_ENVCMD[@]}" git -C "$part" -c advice.detachedHead=false checkout -q --detach FETCH_HEAD ||
     die "Checking out $label failed (see the messages above)."

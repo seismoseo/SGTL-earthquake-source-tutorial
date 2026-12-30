@@ -34,7 +34,10 @@ poetry_core-2.5.0-py3-none-any.whl  98ee465b66f7e14bb9fbe68fb5e00d0cff184f036993
 # HYPOINVERSE-2000 version 1.40 (Fred Klein, USGS): Fortran source code, manual and an example.
 # Linked from https://www.usgs.gov/software/hypoinverse-earthquake-location ("version 1.4").
 # Checksum source: computed from the file, two downloads on 2026-11-15 agreed.
-hyp1.40.tar  c7ef454f45df4c4f04eed599cd464e03223ffd69e6efc9aa8be0611fe7411006  https://escweb.wr.usgs.gov/content/software/HYPOINVERSE/hyp1.40.tar
+# Second source: the same file (same SHA-256), attached to release v1.8.1 of this tutorial. On 2026-12-30 the USGS server
+# answered "temporarily unavailable" and its certificate had expired on 2026-12-24. HYPOINVERSE is a work of the
+# U.S. Geological Survey (a U.S. Government work, in the public domain in the United States, 17 U.S.C. 105).
+hyp1.40.tar  c7ef454f45df4c4f04eed599cd464e03223ffd69e6efc9aa8be0611fe7411006  https://escweb.wr.usgs.gov/content/software/HYPOINVERSE/hyp1.40.tar  https://github.com/seismoseo/SGTL-earthquake-source-tutorial/releases/download/v1.8.1/hyp1.40.tar
 # HypoDD 2.1b (Felix Waldhauser): his GitHub repository, tag V2.1b = commit fb40407 (source archive
 # made by GitHub). His web page (https://www.ldeo.columbia.edu/~felixw/hypoDD.html) offers only 1.3.
 # Checksum source: computed from the file, two downloads on 2026-11-15 agreed. If GitHub ever packs
